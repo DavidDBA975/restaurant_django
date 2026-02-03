@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Notre Menu</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<header class="menu-header">
+    <h1>🍽️ Notre Menu</h1>
+    <p>Choisissez votre plat préféré</p>
+</header>
+
+<section class="menu-container">
+    {% for plat in plats %}
+    <div class="menu-card">
+        {% if plat.image %}
+            <img src="{{ plat.image.url }}" alt="{{ plat.nom }}">
+        {% endif %}
+        {% if plat.populaire %}
+        <span class="badge">🔥 Populaire</span>
+        {% endif %}
+        <div class="menu-info">
+            <h3>{{ plat.nom }}</h3>
+            <p>{{ plat.description|truncatewords:15 }}</p>
+
+            <div class="menu-bottom">
+                <span class="price">{{ plat.prix }} FCFA</span>
+                <a class="btn-whatsapp"
+                href="https://wa.me/221771234567?text=Bonjour,%20je%20souhaite%20commander%20{{ plat.nom }}%20(%20{{ plat.prix }}%20FCFA%20).%20Paiement%20par%20Wave%20ou%20Orange%20Money.%20Merci.">
+                Commander & Payer
+                </a>
+                <p class="pay-methods">💳 Paiement : Wave | Orange Money</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+
+<footer>
+    <a href="/" class="back">← Retour accueil</a>
+</footer>
+
+</body>
+</html>

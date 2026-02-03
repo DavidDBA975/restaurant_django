@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dakar Délices – Restaurant</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header class="hero">
+    <div class="overlay">
+        <h1>{{ restaurant_name }}</h1>
+        <p>Le goût authentique de la cuisine sénégalaise</p>
+        <a href="/menu/" class="btn-primary">Voir le menu</a>
+    </div>
+</header>
+
+<section class="about">
+    <h2>Pourquoi nous choisir ?</h2>
+    <div class="features">
+        <div class="feature">🍲 Plats frais & locaux</div>
+        <div class="feature">⚡ Commande rapide</div>
+        <div class="feature">📱 WhatsApp direct</div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Commandez maintenant</h2>
+    <p>Cliquez et recevez votre plat en quelques minutes</p>
+    <a class="btn-whatsapp"
+                href="https://wa.me/221771234567?text=Bonjour,%20je%20souhaite%20commander%20{{ plat.nom }}%20(%20{{ plat.prix }}%20FCFA%20).%20Paiement%20par%20Wave%20ou%20Orange%20Money.%20Merci.">
+                Commander sur WhatsApp
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 Dakar Délices – Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
